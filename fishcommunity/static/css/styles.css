@@ -1,9 +1,12 @@
+*{
+    box-sizing: border-box;
+}
+
 body {
     font-family: Arial, sans-serif;
     margin: 0;
     padding: 0;
     background-color: #f4f4f4;
-    box-sizing: border-box;
 }
 
 header {
@@ -20,7 +23,7 @@ nav {
 }
 
 nav ul {
-    list-style-type: none;
+    list-style: none;
     margin: 0;
     padding: 0;
     display: flex;
@@ -32,7 +35,8 @@ nav ul {
 nav li {
     margin: 0;
     padding: 0;
-    display: inline;
+    display: block;
+    list-style-type: none;
 }
 
 nav a {
