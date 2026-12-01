@@ -3,6 +3,7 @@ body {
     margin: 0;
     padding: 0;
     background-color: #f4f4f4;
+    box-sizing: border-box;
 }
 
 header {
@@ -15,10 +16,23 @@ header {
 nav {
     background-color: #333;
     overflow: hidden;
+    border-radius: 5px;
+}
+
+nav ul {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+nav li {
+    display: inline;
 }
 
 nav a {
-    float: left;
     display: block;
     color: white;
     text-align: center;
