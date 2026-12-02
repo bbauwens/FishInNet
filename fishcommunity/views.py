@@ -22,3 +22,6 @@ def signup(request):
     else:
         form = SignUpForm()
     return render(request, 'fishcommunity/signup.html', {'form': form})
+
+def login(request):
+    return render(request, 'fishcommunity/login.html') 
