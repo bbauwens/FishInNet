@@ -1,5 +1,5 @@
 from django.shortcuts import render,redirect, get_object_or_404
-from .forms import SignUpForm, AnglerPostForm
+from .forms import SignUpForm, AnglerPostForm, CommentForm
 from django.contrib.auth import login as auth_login
 from django.contrib.auth.forms import AuthenticationForm
 from django.contrib.auth import logout as auth_logout
@@ -76,3 +76,18 @@ def delete_post(request, post_id):
         post.delete()
         return redirect('angler_posts')
     return render(request, 'fishcommunity/delete_post.html', {'post': post})
+
+@login_required
+def comment_post(request, post_id):
+    post = get_object_or_404(AnglerPost, id=post_id)
+    if request.method == 'POST':
+        form = CommentForm(request.POST)
+        if form.is_valid():
+            comment = form.save(commit=False)
+            comment.post = post
+            comment.author = request.user
+            comment.save()
+            return redirect('angler_posts')
+    else:
+        form = CommentForm()
+    return render(request, 'fishcommunity/comment_post.html', {'form': form, 'post': post})
