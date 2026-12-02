@@ -4,6 +4,7 @@ from django.contrib.auth import login as auth_login
 from django.contrib.auth.forms import AuthenticationForm
 from django.contrib.auth import logout as auth_logout
 from django.contrib.auth.decorators import login_required
+from .models import AnglerPost
 
 # Create your views here.
 def home(request):
