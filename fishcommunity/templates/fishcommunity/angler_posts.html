@@ -40,7 +40,14 @@
             {% endif %}
             {% if user.is_authenticated %}
                 <a href="{% url 'comment_post' post.id %}">Comment</a>
+                <a href="{% url 'like_post' post.id %}">Like</a>
+            {% else %}  
+                <p><a href="{% url 'login' %}">Log in</a> to comment or like this post.</p>
             {% endif %}
+           
+            <p>Likes: {{ post.likes.count }}</p>
+
+            
 
         </div>
     {% empty %}
