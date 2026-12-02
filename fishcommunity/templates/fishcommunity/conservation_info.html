@@ -3,6 +3,10 @@
 
 {% block content %}
     <h2>Conservation Information</h2>
+    {% if is_master_angler %}
+        <a href="{% url 'conservation_post' %}">Create a Conservation Post</a>
+    {% endif %}
+    
     <p>We are committed to being a resource for the fishing community to come together and offer opportunities for the community to participate in conservation initiatives.</p>
 
     <h3>Upcoming Conservation Events</h3>
