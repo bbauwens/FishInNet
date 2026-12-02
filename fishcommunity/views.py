@@ -68,3 +68,11 @@ def edit_post(request, post_id):
     else:
         form = AnglerPostForm(instance=post)
     return render(request, 'fishcommunity/edit_post.html', {'form': form, 'post': post})
+
+@login_required
+def delete_post(request, post_id):
+    post = get_object_or_404(AnglerPost, id=post_id, angler=request.user)
+    if request.method == 'POST':
+        post.delete()
+        return redirect('angler_posts')
+    return render(request, 'fishcommunity/delete_post.html', {'post': post})
