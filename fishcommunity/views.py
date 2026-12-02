@@ -1,11 +1,10 @@
 from django.shortcuts import render,redirect, get_object_or_404
-from .forms import SignUpForm, AnglerPostForm, CommentForm
+from .forms import ConservationInfoForm, SignUpForm, AnglerPostForm, CommentForm
 from django.contrib.auth import login as auth_login
 from django.contrib.auth.forms import AuthenticationForm
 from django.contrib.auth import logout as auth_logout
-from django.contrib.auth.decorators import login_required
+from django.contrib.auth.decorators import login_required, user_passes_test
 from .models import AnglerPost, Comment, Likes
-
 # Create your views here.
 def home(request):
     return render(request, 'fishcommunity/home.html')
@@ -121,3 +120,21 @@ def like_post(request, post_id):
         # If the like already exists, remove it (unlike)
         like.delete()
     return redirect('angler_posts')
+
+def is_master_angler(user):
+    return user.groups.filter(name='Master Angler').exists()
+
+
+@login_required
+@user_passes_test(is_master_angler)
+def conservation_post(request):
+    if request.method == 'POST':
+        form = ConservationInfoForm(request.POST)
+        if form.is_valid():
+            conservation_info = form.save(commit=False)
+            conservation_info.created_by = request.user
+            conservation_info.save()
+            return redirect('conservation_info')
+    else:
+        form = ConservationInfoForm()
+    return render(request, 'fishcommunity/conservation_post.html', {'form': form})
