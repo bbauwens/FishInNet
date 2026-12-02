@@ -91,3 +91,23 @@ def comment_post(request, post_id):
     else:
         form = CommentForm()
     return render(request, 'fishcommunity/comment_post.html', {'form': form, 'post': post})
+
+@login_required
+def edit_comment(request, comment_id):
+    comment = get_object_or_404(Comment, id=comment_id, author=request.user)
+    if request.method == 'POST':
+        form = CommentForm(request.POST, instance=comment)
+        if form.is_valid():
+            form.save()
+            return redirect('angler_posts')
+    else:
+        form = CommentForm(instance=comment)
+    return render(request, 'fishcommunity/edit_comment.html', {'form': form, 'comment': comment})
+
+@login_required
+def delete_comment(request, comment_id):
+    comment = get_object_or_404(Comment, id=comment_id, author=request.user)
+    if request.method == 'POST':
+        comment.delete()
+        return redirect('angler_posts')
+    return render(request, 'fishcommunity/delete_comment.html', {'comment': comment})
