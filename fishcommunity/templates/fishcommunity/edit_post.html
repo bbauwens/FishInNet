@@ -1,0 +1,11 @@
+{% extends 'fishcommunity/base.html' %}
+
+{% block content %}
+  <h2>Edit Your Post</h2>
+  <p>Update your fishing experience, tips, and stories with the community!</p>
+  <form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Update Post</button>
+  </form>
+{% endblock %}
