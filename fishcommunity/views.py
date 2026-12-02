@@ -3,6 +3,7 @@ from .forms import SignUpForm
 from django.contrib.auth import login as auth_login
 from django.contrib.auth.forms import AuthenticationForm
 from django.contrib.auth import logout as auth_logout
+from django.contrib.auth.decorators import login_required
 
 # Create your views here.
 def home(request):
@@ -40,3 +41,10 @@ def login_view(request):
 def logout_view(request):
     auth_logout(request)
     return redirect('home')  # Redirect to home page after logout
+
+@login_required
+def create_post(request):
+    if request.method == 'POST':
+        # Handle post creation logic here
+        pass
+    return render(request, 'fishcommunity/create_post.html')
