@@ -1,0 +1,12 @@
+{% extends 'fishcommunity/base.html' %}
+
+{% block content %}
+  <h2>Post a Comment</h2>
+  <p>Share your thoughts, experiences, or questions about this fishing post!</p>
+  <form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Submit Comment</button>
+    <a href="{% url 'angler_posts' %}">Back to Posts</a>
+  </form>
+{% endblock %}

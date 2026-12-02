@@ -22,7 +22,12 @@
             {% if user.is_authenticated and post.angler == user %}
                 <a href="{% url 'edit_post' post.id %}">Edit</a>
                 <a href="{% url 'delete_post' post.id %}">Delete</a>
+              
             {% endif %}
+            {% if user.is_authenticated %}
+                <a href="{% url 'comment_post' post.id %}">Comment</a>
+            {% endif %}
+
         </div>
     {% empty %}
         <p>No posts available. Be the first to share your fishing experience!</p>
