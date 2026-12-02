@@ -8,7 +8,7 @@
     <form method="post">
         {% csrf_token %}
         {{ form.as_p }}
-        <button type="submit">Submit Post</button>
+        <button type="submit">Create Event</button>
     </form>
 
     <a href=""{% url 'conservation_info' %}">Back to Conservation Information</a>
