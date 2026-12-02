@@ -17,4 +17,6 @@ urlpatterns = [
     path('edit_comment/<int:comment_id>/', views.edit_comment, name='edit_comment'),
     path('delete_comment/<int:comment_id>/', views.delete_comment, name='delete_comment'),
     path('like_post/<int:post_id>/', views.like_post, name='like_post'),
+    path('conservation_efforts/', views.conservation_info, name='conservation_info'),
+    path('conservation_post/', views.conservation_post, name='conservation_post'),
 ]
