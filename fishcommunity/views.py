@@ -1,5 +1,7 @@
 from django.shortcuts import render,redirect
 from .forms import SignUpForm
+from django.contrib.auth import login as auth_login
+from django.contrib.auth.forms import AuthenticationForm
 
 # Create your views here.
 def home(request):
@@ -23,5 +25,13 @@ def signup(request):
         form = SignUpForm()
     return render(request, 'fishcommunity/signup.html', {'form': form})
 
-def login(request):
-    return render(request, 'fishcommunity/login.html') 
+def login_view(request):
+    if request.method == 'POST':
+        form = AuthenticationForm(request, data=request.POST)
+        if form.is_valid():
+            user = form.get_user()
+            auth_login(request, user)
+            return redirect('home')  # Redirect to home page after successful login
+    else:
+        form = AuthenticationForm()
+    return render(request, 'fishcommunity/login.html', {'form': form})
