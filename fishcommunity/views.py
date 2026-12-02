@@ -12,7 +12,8 @@ def home(request):
 
 def angler_posts(request):
     posts = AnglerPost.objects.all().order_by('-created_at')  # Fetch all posts ordered by creation date
-    return render(request, 'fishcommunity/angler_posts.html', {'posts': posts}) 
+    liked_posts = Likes.objects.filter(user=request.user).values_list('post_id', flat=True) if request.user.is_authenticated else []
+    return render(request, 'fishcommunity/angler_posts.html', {'posts': posts, 'liked_posts': liked_posts})
 
 def conservation_info(request):
     return render(request, 'fishcommunity/conservation_info.html')
