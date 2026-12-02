@@ -15,7 +15,8 @@ def angler_posts(request):
     return render(request, 'fishcommunity/angler_posts.html', {'posts': posts, 'liked_posts': liked_posts})
 
 def conservation_info(request):
-    return render(request, 'fishcommunity/conservation_info.html')
+    is_master_angler = request.user.groups.filter(name='Master Angler').exists() if request.user.is_authenticated else False
+    return render(request, 'fishcommunity/conservation_info.html', {'is_master_angler': is_master_angler})
 
 def signup(request):
     if request.method == 'POST':
