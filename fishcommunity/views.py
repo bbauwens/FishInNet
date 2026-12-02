@@ -1,5 +1,5 @@
 from django.shortcuts import render,redirect
-from .forms import SignUpForm
+from .forms import SignUpForm, AnglerPostForm
 from django.contrib.auth import login as auth_login
 from django.contrib.auth.forms import AuthenticationForm
 from django.contrib.auth import logout as auth_logout
@@ -45,6 +45,12 @@ def logout_view(request):
 @login_required
 def create_post(request):
     if request.method == 'POST':
-        # Handle post creation logic here
-        pass
-    return render(request, 'fishcommunity/create_post.html')
+        form = AnglerPostForm(request.POST)
+        if form.is_valid():
+            post = form.save(commit=False)
+            post.author = request.user
+            post.save()
+            return redirect('angler_posts')
+    else:
+        form = AnglerPostForm()
+    return render(request, 'fishcommunity/create_post.html', {'form': form})

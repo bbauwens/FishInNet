@@ -1,5 +1,6 @@
 from django import forms
 from django.contrib.auth.models import User
+from .models import AnglerPost, Comment, Likes, AnglerProfile, ConservationInfo
 
 
 
@@ -22,3 +23,29 @@ class SignUpForm(forms.ModelForm):
                 "The Passwords in the two fields don't match. Please try again."
             )
         return cleaned_data
+
+class AnglerPostForm(forms.ModelForm):
+    class Meta:
+        model = AnglerPost
+        fields = ['title', 'fish_species', 'lake_name', 'baits_used', 'weather_conditions', 'location', 'description']
+
+class CommentForm(forms.ModelForm):
+    class Meta:
+        model = Comment
+        fields = ['content']
+
+class AnglerProfileForm(forms.ModelForm):
+    class Meta:
+        model = AnglerProfile
+        fields = ['bio', 'profile_picture', 'location']
+
+class ConservationInfoForm(forms.ModelForm):
+    class Meta:
+        model = ConservationInfo
+        fields = ['title', 'description', 'date', 'location'] 
+
+class LikesForm(forms.ModelForm):
+    class Meta:
+        model = Likes
+        fields = []  # No fields to display, as it's just a like action
+
