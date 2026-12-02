@@ -4,7 +4,7 @@ from django.contrib.auth import login as auth_login
 from django.contrib.auth.forms import AuthenticationForm
 from django.contrib.auth import logout as auth_logout
 from django.contrib.auth.decorators import login_required
-from .models import AnglerPost, Comment
+from .models import AnglerPost, Comment, Likes
 
 # Create your views here.
 def home(request):
@@ -111,3 +111,12 @@ def delete_comment(request, comment_id):
         comment.delete()
         return redirect('angler_posts')
     return render(request, 'fishcommunity/delete_comment.html', {'comment': comment})
+
+@login_required
+def like_post(request, post_id):
+    post = get_object_or_404(AnglerPost, id=post_id)
+    like, created = Likes.objects.get_or_create(post=post, user=request.user)
+    if not created:
+        # If the like already exists, remove it (unlike)
+        like.delete()
+    return redirect('angler_posts')
