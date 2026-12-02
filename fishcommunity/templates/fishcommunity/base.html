@@ -9,10 +9,12 @@
 </head>
 <body>
     <header>
-        <h1>FishInNet</h1>
+         {% if user.is_authenticated %}
         <div class="logged-in-user">
                     <span>Welcome, {{ user.username }}!</span>
                   </div>
+        {% endif %}
+        <h1>FishInNet</h1>
         <nav>
             <ul>
                 <li><a href="{% url 'home' %}">Home</a></li>
