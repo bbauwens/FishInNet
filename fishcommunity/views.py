@@ -2,6 +2,7 @@ from django.shortcuts import render,redirect
 from .forms import SignUpForm
 from django.contrib.auth import login as auth_login
 from django.contrib.auth.forms import AuthenticationForm
+from django.contrib.auth import logout as auth_logout
 
 # Create your views here.
 def home(request):
@@ -35,3 +36,7 @@ def login_view(request):
     else:
         form = AuthenticationForm()
     return render(request, 'fishcommunity/login.html', {'form': form})
+
+def logout_view(request):
+    auth_logout(request)
+    return redirect('home')  # Redirect to home page after logout
