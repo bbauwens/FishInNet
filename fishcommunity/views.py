@@ -1,4 +1,4 @@
-from django.shortcuts import render,redirect
+from django.shortcuts import render,redirect, get_object_or_404
 from .forms import SignUpForm, AnglerPostForm
 from django.contrib.auth import login as auth_login
 from django.contrib.auth.forms import AuthenticationForm
@@ -56,3 +56,15 @@ def create_post(request):
     else:
         form = AnglerPostForm()
     return render(request, 'fishcommunity/create_post.html', {'form': form})
+
+@login_required
+def edit_post(request, post_id):
+    post = get_object_or_404(AnglerPost, id=post_id, angler=request.user)
+    if request.method == 'POST':
+        form = AnglerPostForm(request.POST, instance=post)
+        if form.is_valid():
+            form.save()
+            return redirect('angler_posts')
+    else:
+        form = AnglerPostForm(instance=post)
+    return render(request, 'fishcommunity/edit_post.html', {'form': form, 'post': post})
