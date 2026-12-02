@@ -4,7 +4,7 @@ from django.contrib.auth.models import User
 
 # Create your models here.
 class AnglerPost(models.Model):
-    author = models.ForeignKey(User, on_delete=models.CASCADE, related_name='angler_posts')
+    angler = models.ForeignKey(User, on_delete=models.CASCADE, related_name='angler_posts')
     title = models.CharField(max_length=100)
     fish_species = models.CharField(max_length=100)
     lake_name = models.CharField(max_length=100)

@@ -10,7 +10,8 @@ def home(request):
     return render(request, 'fishcommunity/home.html')
 
 def angler_posts(request):
-    return render(request, 'fishcommunity/angler_posts.html')
+    posts = AnglerPost.objects.all().order_by('-created_at')  # Fetch all posts ordered by creation date
+    return render(request, 'fishcommunity/angler_posts.html', {'posts': posts}) 
 
 def conservation_info(request):
     return render(request, 'fishcommunity/conservation_info.html')
@@ -48,7 +49,7 @@ def create_post(request):
         form = AnglerPostForm(request.POST)
         if form.is_valid():
             post = form.save(commit=False)
-            post.author = request.user
+            post.angler = request.user
             post.save()
             return redirect('angler_posts')
     else:
