@@ -8,6 +8,7 @@
     right: 10px;
     font-size: 14px;
     font-weight: bold;
+    
 }
 
 body {
@@ -22,6 +23,7 @@ header {
     color: white;
     padding: 1rem;
     text-align: center;
+    position: relative;
 }
 
 nav {
