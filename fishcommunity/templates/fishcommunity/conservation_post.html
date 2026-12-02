@@ -1,0 +1,15 @@
+{% extends 'fishcommunity/base.html' %}
+
+{% block title %}Create a Conservation Post{% endblock %}
+
+{% block content %}
+    <h2>Create a Conservation Post</h2>
+    <p>Share your conservation efforts and initiatives with the fishing community!</p>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Submit Post</button>
+    </form>
+
+    <a href=""{% url 'conservation_info' %}">Back to Conservation Information</a>
+{% endblock %}
