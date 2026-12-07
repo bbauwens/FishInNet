@@ -65,14 +65,14 @@ def edit_post(request, post_id):
     if post.angler != request.user and not is_master_angler(request.user):
         return redirect('angler_posts')  # Redirect if the user is not the owner of the post
     
-     if request.method == 'POST':
+    if request.method == 'POST':
             form = AnglerPostForm(request.POST, instance=post)
             if form.is_valid():
                 form.save()
                 return redirect('angler_posts')
     else:
         form = AnglerPostForm(instance=post)
-    return render(request, 'fishcommunity/edit_post.html', {'form': form, 'post
+    return render(request, 'fishcommunity/edit_post.html', {'form': form, 'post': post})
 
 @login_required
 def delete_post(request, post_id):
