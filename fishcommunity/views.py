@@ -4,7 +4,7 @@ from django.contrib.auth import login as auth_login
 from django.contrib.auth.forms import AuthenticationForm
 from django.contrib.auth import logout as auth_logout
 from django.contrib.auth.decorators import login_required, user_passes_test
-from .models import AnglerPost, Comment, Likes
+from .models import AnglerPost, Comment, Likes, ConservationInfo
 # Create your views here.
 def home(request):
     return render(request, 'fishcommunity/home.html')
@@ -15,8 +15,9 @@ def angler_posts(request):
     return render(request, 'fishcommunity/angler_posts.html', {'posts': posts, 'liked_posts': liked_posts})
 
 def conservation_info(request):
+    events = ConservationInfo.objects.all().order_by('-date')  # Fetch all conservation events ordered by date
     is_master_angler = request.user.groups.filter(name='Master Angler').exists() if request.user.is_authenticated else False
-    return render(request, 'fishcommunity/conservation_info.html', {'is_master_angler': is_master_angler})
+    return render(request, 'fishcommunity/conservation_info.html', {'events': events, 'is_master_angler': is_master_angler})
 
 def signup(request):
     if request.method == 'POST':
