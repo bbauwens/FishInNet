@@ -76,7 +76,10 @@ def edit_post(request, post_id):
 
 @login_required
 def delete_post(request, post_id):
-    post = get_object_or_404(AnglerPost, id=post_id, angler=request.user)
+    post = get_object_or_404(AnglerPost, id=post_id)
+    if post.angler != request.user and not is_master_angler(request.user):
+        return redirect('angler_posts')  # Redirect if the user is not the owner of the
+
     if request.method == 'POST':
         post.delete()
         return redirect('angler_posts')
