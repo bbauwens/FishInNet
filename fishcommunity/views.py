@@ -140,3 +140,16 @@ def conservation_post(request):
     else:
         form = ConservationInfoForm()
     return render(request, 'fishcommunity/conservation_post.html', {'form': form})
+
+@login_required
+@user_passes_test(is_master_angler)
+def edit_conservation_post(request, post_id):
+    conservation_info = get_object_or_404(ConservationInfo, id=post_id, created_by=request.user)
+    if request.method == 'POST':
+        form = ConservationInfoForm(request.POST, instance=conservation_info)
+        if form.is_valid():
+            form.save()
+            return redirect('conservation_info')
+    else:
+        form = ConservationInfoForm(instance=conservation_info)
+    return render(request, 'fishcommunity/edit_conservation_post.html', {'form': form, 'conservation_info': conservation_info})
