@@ -102,7 +102,10 @@ def comment_post(request, post_id):
 
 @login_required
 def edit_comment(request, comment_id):
-    comment = get_object_or_404(Comment, id=comment_id, author=request.user)
+    comment = get_object_or_404(Comment, id=comment_id)
+    if comment.author != request.user and not is_master_angler(request.user):
+        return redirect('angler_posts')  # Redirect if the user is not the owner of the comment
+
     if request.method == 'POST':
         form = CommentForm(request.POST, instance=comment)
         if form.is_valid():
@@ -114,7 +117,10 @@ def edit_comment(request, comment_id):
 
 @login_required
 def delete_comment(request, comment_id):
-    comment = get_object_or_404(Comment, id=comment_id, author=request.user)
+    comment = get_object_or_404(Comment, id=comment_id)
+    if comment.author != request.user and not is_master_angler(request.user):
+        return redirect('angler_posts')  # Redirect if the user is not the owner of the comment
+
     if request.method == 'POST':
         comment.delete()
         return redirect('angler_posts')
