@@ -16,6 +16,10 @@
                 <li>
                     <strong>{{ event.title }}</strong> - {{ event.date }}<br>
                     {{ event.description }}
+                    {% if is_master_angler %}
+                        <a href="{% url 'edit_conservation_post' event.id %}">Edit</a> |
+                        <a href="{% url 'delete_conservation_post' event.id %}">Delete</a>
+                    {% endif %}
                 </li>
             {% endfor %}
         </ul>

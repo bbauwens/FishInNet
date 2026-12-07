@@ -1,0 +1,12 @@
+(% extends 'fishcommunity/base.html' %)
+{% block title %}Edit Conservation Post{% endblock %}
+
+{% block content %}
+  <h2>Edit Conservation Post</h2>
+  <form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Update Post</button>
+  </form>
+    <a href="{% url 'conservation_info' %}">Back to Conservation Information</a>
+{% endblock %}
