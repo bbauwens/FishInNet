@@ -153,3 +153,12 @@ def edit_conservation_post(request, post_id):
     else:
         form = ConservationInfoForm(instance=conservation_info)
     return render(request, 'fishcommunity/edit_conservation_post.html', {'form': form, 'conservation_info': conservation_info})
+
+@login_required
+@user_passes_test(is_master_angler)
+def delete_conservation_post(request, post_id):
+    conservation_info = get_object_or_404(ConservationInfo, id=post_id, created_by=request.user)
+    if request.method == 'POST':
+        conservation_info.delete()
+        return redirect('conservation_info')
+    return render(request, 'fishcommunity/delete_conservation_post.html', {'conservation_info': conservation_info})
