@@ -144,7 +144,7 @@ def conservation_post(request):
 @login_required
 @user_passes_test(is_master_angler)
 def edit_conservation_post(request, event_id):
-    conservation_info = get_object_or_404(ConservationInfo, id=event_id, created_by=request.user)
+    conservation_info = get_object_or_404(ConservationInfo, id=event_id)
     if request.method == 'POST':
         form = ConservationInfoForm(request.POST, instance=conservation_info)
         if form.is_valid():
@@ -157,8 +157,8 @@ def edit_conservation_post(request, event_id):
 @login_required
 @user_passes_test(is_master_angler)
 def delete_conservation_post(request, event_id):
-    conservation_info = get_object_or_404(ConservationInfo, id=event_id, created_by=request.user)
+    conservation_info = get_object_or_404(ConservationInfo, id=event_id)
     if request.method == 'POST':
         conservation_info.delete()
         return redirect('conservation_info')
-    return render(request, 'fishcommunity/delete_conservation_post.html', {'conservation_info': conservation_info})
+    return render(request, 'fishcommunity/delete_conservation_post.html', {'event': conservation_info})
