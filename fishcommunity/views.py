@@ -5,6 +5,7 @@ from django.contrib.auth.forms import AuthenticationForm
 from django.contrib.auth import logout as auth_logout
 from django.contrib.auth.decorators import login_required, user_passes_test
 from .models import AnglerPost, Comment, Likes, ConservationInfo
+from django.contrib.auth.models import User
 # Create your views here.
 def home(request):
     return render(request, 'fishcommunity/home.html')
@@ -133,6 +134,11 @@ def like_post(request, post_id):
 
 def is_master_angler(user):
     return user.groups.filter(name='Master Angler').exists()
+@login_required
+@user_passes_test(is_master_angler)
+def manage_accounts(request):
+    users = User.objects.all().order_by('username')  # Fetch all users ordered by username
+    return render(request, 'fishcommunity/manage_accounts.html', {'users': users})
 
 
 @login_required
