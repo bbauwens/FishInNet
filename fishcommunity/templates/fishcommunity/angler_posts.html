@@ -9,7 +9,7 @@
         <div class="post">
             <h3>{{ post.title }}</h3>
             {% if post.image %}
-            <img src="{{post.image.url }}" alt="Fishing photo" class="post-image">
+            <img src="{{ post.image.url }}" alt="Fishing photo" style="width: 300px; height: auto; max-width: 100%; object-fit: contain;">
             {% endif %}
             <p><strong>Angler:</strong> {{ post.angler.username }}</p>
             <p><strong>Title:</strong> {{ post.title }}</p>
