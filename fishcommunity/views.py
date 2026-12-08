@@ -9,6 +9,7 @@ from django.contrib.auth.models import User
 from rest_framework import generics
 from .serializers import AnglerPostSerializer, ConservationInfoSerializer
 from rest_framework.permissions import AllowAny
+import requests
 
 # Create your views here.
 def home(request):
@@ -51,6 +52,21 @@ def logout_view(request):
     auth_logout(request)
     return redirect('home')  # Redirect to home page after logout
 
+def get_weather_data(lake_name):
+  geo_url = "https://geocoding-api.open-meteo.com/v1/search"
+  geo_response = requests.get(geo_url, params={"name": lake_name, "count": 1, "language": "en", "format": "json"})
+  if geo_response.status_code == 200:
+      geo_data = geo_response.json()
+      if geo_data['results']:
+          lat = geo_data['results'][0]['latitude']
+          lon = geo_data['results'][0]['longitude']
+          # Now use lat and lon to fetch weather data
+          weather_url = "https://api.open-meteo.com/v1/forecast"
+          weather_response = requests.get(weather_url, params={"latitude": lat, "longitude": lon, "current": "temperature_2m,wind_speed_10m"})
+          if weather_response.status_code == 200:
+              return weather_response.json()
+  return None
+
 @login_required
 def create_post(request):
     if request.method == 'POST':
@@ -58,6 +74,10 @@ def create_post(request):
         if form.is_valid():
             post = form.save(commit=False)
             post.angler = request.user
+            weather_data = get_weather_data(post.lake_name)
+            if weather_data:
+                post.weather_conditions = f"Temperature: {weather_data['current']['temperature_2m']}°F, Wind Speed: {weather_data['current']['wind_speed_10m']} m/s"
+            post.weather_conditions = f"Temperature: {weather_data['current']['temperature_2m']}°F, Wind Speed: {weather_data['current']['wind_speed_10m']} m/s" if weather_data else "Weather data not available"
             post.save()
             return redirect('angler_posts')
     else:
