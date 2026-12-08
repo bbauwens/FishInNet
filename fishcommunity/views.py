@@ -42,10 +42,30 @@ def login_view(request):
         form = AuthenticationForm(request, data=request.POST)
         if form.is_valid():
             user = form.get_user()
+
+            FailedLoginAttempt.objects.filter(user=user).delete()
+
             auth_login(request, user)
             return redirect('home')  # Redirect to home page after successful login
+        else:
+            username = request.POST.get('username')
+
+            try:
+                user = User.objects.get(username=username)
+                attempt, created = FailedLoginAttempt.objects.get_or_create(user=user)
+
+                attempt.failed_attempts += 1
+                attempt.save()
+
+                if attempt.failed_attempts >= 3 and not attempt.notification_sent:
+                    print(f"User {user.username} email notification sent.")
+                    
+
+            except User.DoesNotExist:
+                pass
     else:
         form = AuthenticationForm()
+    
     return render(request, 'fishcommunity/login.html', {'form': form})
 
 def logout_view(request):
