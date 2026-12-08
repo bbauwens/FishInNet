@@ -18,11 +18,12 @@ body {
     background-color: #f4f4f4;
 }
 .post-image {
-    max-width: 100%;
-    width: 400px;
+    max-width: 350px;
+    width: 100%;
     height: auto;
-    border-radius: 8px;
+    display: block;
     margin-top: 10px;
+    border-radius: 8px;
 }
 
 header {
