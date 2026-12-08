@@ -6,6 +6,7 @@ from django.contrib.auth import logout as auth_logout
 from django.contrib.auth.decorators import login_required, user_passes_test
 from .models import AnglerPost, Comment, Likes, ConservationInfo
 from django.contrib.auth.models import User
+
 # Create your views here.
 def home(request):
     return render(request, 'fishcommunity/home.html')
@@ -176,3 +177,15 @@ def delete_conservation_post(request, event_id):
         conservation_info.delete()
         return redirect('conservation_info')
     return render(request, 'fishcommunity/delete_conservation_post.html', {'event': conservation_info})
+
+@login_required
+@user_passes_test(is_master_angler)
+def toggle_user_status(request, user_id):
+    user = get_object_or_404(User, id=user_id)
+    if request.method == 'POST' and user != request.user:  # masterangler cannot deactivate themselves
+        if user.is_active:
+            user.is_active = False
+        else:
+            user.is_active = True
+        user.save()
+        return redirect('manage_accounts')
