@@ -20,4 +20,6 @@ urlpatterns = [
     path('conservation_post/', views.conservation_post, name='conservation_post'),
     path('conservation_post/<int:event_id>/edit/', views.edit_conservation_post, name='edit_conservation_post'),
     path('conservation_post/<int:event_id>/delete/', views.delete_conservation_post, name='delete_conservation_post'),
+    path('manage_accounts/', views.manage_accounts, name='manage_accounts'),  
+    
 ]
