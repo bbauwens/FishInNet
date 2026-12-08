@@ -144,6 +144,10 @@ AWS_DEFAULT_ACL = None
 AWS_QUERYSTRING_AUTH = True
 AWS_S3_SIGNATURE_VERSION = "s3v4"
 
+#AWS SES
+AWS_SES_REGION_NAME = os.environ.get('AWS_SES_REGION_NAME')
+AWS_SES_FROM_EMAIL = os.environ.get('AWS_SES_FROM_EMAIL')
+
 STORAGES = {
     "default": {
         "BACKEND": "storages.backends.s3.S3Storage",

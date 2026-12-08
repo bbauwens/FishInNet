@@ -9,7 +9,8 @@ from django.contrib.auth.models import User
 from rest_framework import generics
 from .serializers import AnglerPostSerializer, ConservationInfoSerializer
 from rest_framework.permissions import AllowAny
-import requests
+import requests, boto3
+from django.conf import settings
 
 # Create your views here.
 def home(request):
@@ -59,7 +60,20 @@ def login_view(request):
 
                 if attempt.failed_attempts >= 3 and not attempt.notification_sent:
                     print(f"User {user.username} email notification sent.")
-                    
+                    ses_client = boto3.client(
+                        'ses',
+                        region_name=settings.AWS_SES_REGION_NAME
+                    )
+                    ses_client.send_email(
+                        Source=settings.AWS_SES_FROM_EMAIL,
+                        Destination={'ToAddresses': [user.email]},
+                        Message={
+                            'Subject': {'Data': 'FishInNet - Multiple Failed Login Attempts'},
+                            'Body': {'Text': {'Data': f'There have been 3 or more failed login attempts for your account. If this was not you, please consider resetting your password.'}}
+                        }
+                    )
+                    attempt.notification_sent = True
+                    attempt.save()
 
             except User.DoesNotExist:
                 pass
