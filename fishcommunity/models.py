@@ -59,3 +59,6 @@ class ConservationInfo(models.Model):
 
     def __str__(self):
         return self.title
+
+class FailedLoginAttempt(model.models):
+    user = models.OneToOneField
