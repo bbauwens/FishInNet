@@ -109,7 +109,7 @@ def delete_post(request, post_id):
         if post.image:
             post.image.delete(save=False)
         post.delete()
-        
+
         return redirect('angler_posts')
     return render(request, 'fishcommunity/delete_post.html', {'post': post})
 
