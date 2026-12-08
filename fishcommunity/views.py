@@ -106,7 +106,10 @@ def delete_post(request, post_id):
         return redirect('angler_posts')  # Redirect if the user is not the owner of the
 
     if request.method == 'POST':
+        if post.image:
+            post.image.delete(save=False)
         post.delete()
+        
         return redirect('angler_posts')
     return render(request, 'fishcommunity/delete_post.html', {'post': post})
 
