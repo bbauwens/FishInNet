@@ -7,18 +7,27 @@ from .models import AnglerPost, Comment, Likes, AnglerProfile, ConservationInfo
 class SignUpForm(forms.ModelForm):
     username = forms.CharField(max_length=20)
     email = forms.EmailField()
-    password = forms.CharField(widget=forms.PasswordInput())
+    password = forms.CharField(min_length=8, widget=forms.PasswordInput())
     confirm_password = forms.CharField(widget=forms.PasswordInput())
     class Meta:
         model = User
         fields = ['username', 'email']
+
+    def clean_password(self):
+        password = self.cleaned_data.get('password')
+
+        if not any(char.isupper() for char in password):
+            raise forms.ValidationError("Password must contain at least one uppercase letter.")
+        if not any(not char.isalnum() and not char.isspace() for char in password):
+            raise forms.ValidationError("Password must contain at least one special character.")
+        return password
 
     def clean(self):
         cleaned_data = super().clean()
         password = cleaned_data.get("password")
         confirm_password = cleaned_data.get("confirm_password")
 
-        if password != confirm_password:
+        if password and confirm_password and password != confirm_password:
             raise forms.ValidationError(
                 "The Passwords in the two fields don't match. Please try again."
             )
