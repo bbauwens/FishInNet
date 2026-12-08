@@ -189,3 +189,15 @@ def toggle_user_status(request, user_id):
             user.is_active = True
         user.save()
         return redirect('manage_accounts')
+
+@login_required
+@user_passes_test(is_master_angler)
+def delete_account(request, user_id):
+    user = get_object_or_404(User, id=user_id)
+    if user == request.user:
+        # Prevent the master angler from deleting their own account
+        return redirect('manage_accounts')  
+    if request.method == 'POST':
+        user.delete()
+        return redirect('manage_accounts')
+    return render(request, 'fishcommunity/delete_account.html', {'account': user})
