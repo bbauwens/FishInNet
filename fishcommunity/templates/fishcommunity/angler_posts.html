@@ -8,6 +8,9 @@
     {% for post in posts %}
         <div class="post">
             <h3>{{ post.title }}</h3>
+            {% if post.image %}
+            <img src="{{post.image.url }}" alt="Fishing photo" class="post-image">
+            {% endif %}
             <p><strong>Angler:</strong> {{ post.angler.username }}</p>
             <p><strong>Title:</strong> {{ post.title }}</p>
             <p><strong>Fish Species:</strong> {{ post.fish_species }}</p>
