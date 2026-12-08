@@ -23,5 +23,7 @@ urlpatterns = [
     path('manage_accounts/', views.manage_accounts, name='manage_accounts'),  
     path('toggle_user_status/<int:user_id>/', views.toggle_user_status, name='toggle_user_status'),
     path('delete_account/<int:user_id>/', views.delete_account, name='delete_account'),
+    path('api/angler_posts/', views.AnglerPostListView.as_view(), name='api_angler_posts'),
+    path('api/conservation_info/', views.ConservationInfoListView.as_view(), name='api_conservation_info'),
 
 ]
