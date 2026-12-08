@@ -6,6 +6,8 @@ from django.contrib.auth import logout as auth_logout
 from django.contrib.auth.decorators import login_required, user_passes_test
 from .models import AnglerPost, Comment, Likes, ConservationInfo
 from django.contrib.auth.models import User
+from rest_framework import generics
+from .serializers import AnglerPostSerializer, ConservationInfoSerializer
 
 # Create your views here.
 def home(request):
@@ -201,3 +203,11 @@ def delete_account(request, user_id):
         user.delete()
         return redirect('manage_accounts')
     return render(request, 'fishcommunity/delete_account.html', {'account': user})
+
+class AnglerPostListView(generics.ListAPIView):
+    queryset = AnglerPost.objects.all().order_by('-created_at')
+    serializer_class = AnglerPostSerializer
+
+class ConservationInfoListView(generics.ListAPIView):
+    queryset = ConservationInfo.objects.all().order_by('-created_at')
+    serializer_class = ConservationInfoSerializer
