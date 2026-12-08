@@ -52,12 +52,12 @@ Acceptance criteria
 
 
 
-### As a registered angler, I want to share information about the lake, fishing technique, bait, and weather condition, so I can show other anglers the best fishing experience.
+### As a registered angler, I want to share information about the lake, bait, and weather condition, so I can show other anglers the best fishing experience.
 
 
 Acceptance criteria
 
--Ability to share data on lake, fishing technique, bait, and weather condition.
+-Ability to share data on lake, bait, and weather condition.
 
 -Posts are connected to authenticated registered angler's account.
 
