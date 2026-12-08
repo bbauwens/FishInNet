@@ -24,6 +24,9 @@
                 {% if user.is_authenticated %}
                   
                     <li><a href="{% url 'create_post' %}">Create Post</a></li>
+                    {% if user|has_group:"Master Angler" %}
+                        <li><a href="{% url 'manage_accounts' %}">Manage Accounts</a></li>
+                    {% endif %}
                     <li><a href="{% url 'logout' %}">Logout</a></li>
                 {% else %}
                     <li><a href="{% url 'login' %}">Login</a></li>
