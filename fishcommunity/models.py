@@ -60,5 +60,10 @@ class ConservationInfo(models.Model):
     def __str__(self):
         return self.title
 
-class FailedLoginAttempt(model.models):
-    user = models.OneToOneField
+class FailedLoginAttempt(models.Model):
+    user = models.OneToOneField(User, on_delete=models.CASCADE)
+    failed_attempts = models.PositiveIntegerField(default=0)
+    notification_sent = models.BooleanField(default=False)
+
+    def __str__(self):
+        return f'{self.user.username}: {self.failed_attempts} failed login attempts'
