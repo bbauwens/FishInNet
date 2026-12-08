@@ -70,7 +70,7 @@ def get_weather_data(lake_name):
 @login_required
 def create_post(request):
     if request.method == 'POST':
-        form = AnglerPostForm(request.POST)
+        form = AnglerPostForm(request.POST, request.FILES)
         if form.is_valid():
             post = form.save(commit=False)
             post.angler = request.user

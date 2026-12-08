@@ -3,7 +3,7 @@
 {% block content %}
   <h2>Bait that hook! Create your new post, Angler!</h2>
   <p> Share your fishing experiences, tips, and stories with the community! What would you like to share?</p>
-  <form method="post" enctype="multipart/form-data"
+  <form method="post" enctype="multipart/form-data">
     {% csrf_token %}
     {{ form.as_p }}
     <button type="submit">Cast Line</button>
