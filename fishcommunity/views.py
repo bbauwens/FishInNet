@@ -8,6 +8,7 @@ from .models import AnglerPost, Comment, Likes, ConservationInfo
 from django.contrib.auth.models import User
 from rest_framework import generics
 from .serializers import AnglerPostSerializer, ConservationInfoSerializer
+from rest_framework.permissions import AllowAny
 
 # Create your views here.
 def home(request):
@@ -207,7 +208,9 @@ def delete_account(request, user_id):
 class AnglerPostListView(generics.ListAPIView):
     queryset = AnglerPost.objects.all().order_by('-created_at')
     serializer_class = AnglerPostSerializer
+    permission_classes = [AllowAny]  # Allow any user (authenticated or not) to access this view
 
 class ConservationInfoListView(generics.ListAPIView):
     queryset = ConservationInfo.objects.all().order_by('-created_at')
     serializer_class = ConservationInfoSerializer
+    permission_classes = [AllowAny]  # Allow any user (authenticated or not) to access this view
