@@ -11,13 +11,6 @@
                 <th>Username</th>
                 <th>Email</th>
                 <th>Account Status</th>
-                 <td>
-                    {% if user.is_active %}
-                        <span style="color: green;">Active</span>
-                    {% else %}
-                        <span style="color: red;">Inactive</span>
-                    {% endif %}
-                </td>
                 <th>Actions</th>
             </tr>
         </thead>
@@ -27,19 +20,33 @@
                     <td>{{ user.username }}</td>
                     <td>{{ user.email }}</td>
                     <td>
-                        {% if user != request.user %}
-                            <a href="{% url 'delete_user' user.id %}">Delete</a>
-                        {% else %}
-                            N/A
-                        {% endif %}
+                    {% if user.is_active %}
+                        <span style="color: green;">Active</span>
+                    {% else %}
+                        <span style="color: red;">Suspended</span>
+                    {% endif %}
+                </td>
+                <td>
+                    {% if user != request.user %}
+                        <form method="post" action="{% url 'toggle_user_status' user.id %}">
+                            {% csrf_token %}
+                            {% if user.is_active %}
+                                <button type="submit">Suspend</button>
+                            {% else %}
+                                <button type="submit">Restore Access</button>
+                            {% endif %}
+                        </form>
+                        <a href="{% url 'delete_account' user.id %}" onclick="return confirm('Are you sure you want to delete this account?');">Delete</a>
+                    {% else %}
+                    Your Account
+                    {% endif %} 
                     </td>
                 </tr>
             {% empty %}
                 <tr>
-                    <td colspan="4">No users found.</td>
+                    <td colspan="4">No user accounts found.</td>
                 </tr>
             {% endfor %}
         </tbody>
     </table>
-
-{% endblock %}
+    {endblock %}
