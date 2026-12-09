@@ -47,7 +47,7 @@ class AnglerPostForm(forms.ModelForm):
 
     def clean_image(self):
         image = self.cleaned_data.get('image')
-        if isinstance:
+        if isinstance(image, UploadedFile):
             if image.size >= 8 * 1024 * 1024:  # 8MB limit
                 raise forms.ValidationError("Image file size must be under 8MB.")
 
