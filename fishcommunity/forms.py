@@ -42,6 +42,13 @@ class AnglerPostForm(forms.ModelForm):
             self.fields['weather_conditions'].required = False  # Make weather_conditions optional
             self.fields['location'].required = False  # Make location optional
 
+    def clean_image(self):
+        image = self.cleaned_data.get('image')
+        if image:
+            if image.size >= 8 * 1024 * 1024:  # 8MB limit
+                raise forms.ValidationError("Image file size must be under 8MB.")
+        return image
+
 class CommentForm(forms.ModelForm):
     class Meta:
         model = Comment

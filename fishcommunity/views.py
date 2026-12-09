@@ -4,7 +4,7 @@ from django.contrib.auth import login as auth_login
 from django.contrib.auth.forms import AuthenticationForm
 from django.contrib.auth import logout as auth_logout
 from django.contrib.auth.decorators import login_required, user_passes_test
-from .models import AnglerPost, Comment, Likes, ConservationInfo, FailedLoginAttempt
+from .models import AnglerPost, Comment, Likes, ConservationInfo, FailedLoginAttempt,AnglerProfile
 from django.contrib.auth.models import User
 from rest_framework import generics
 from .serializers import AnglerPostSerializer, ConservationInfoSerializer
