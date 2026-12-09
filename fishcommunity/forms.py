@@ -44,6 +44,8 @@ class AnglerPostForm(forms.ModelForm):
             super().__init__(*args, **kwargs)
             self.fields['weather_conditions'].required = False  # Make weather_conditions optional
             self.fields['location'].required = False  # Make location optional
+            self.fields['location'].help_text = "Only enter a general area, such as Omaha, Nebraska, when selecting General Location."
+            self.fields['location_privacy'].help_text = "Specific shares your lake and location. General only shares the general area. Private hides both!"
 
     def clean_image(self):
         image = self.cleaned_data.get('image')
