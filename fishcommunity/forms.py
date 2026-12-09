@@ -50,9 +50,10 @@ class AnglerPostForm(forms.ModelForm):
             if image.size >= 8 * 1024 * 1024:  # 8MB limit
                 raise forms.ValidationError("Image file size must be under 8MB.")
 
-            allowed_types = ['JPEG', 'JPG', 'PNG', 'HEIF', 'HEIC']
+            allowed_types = ['JPEG', 'JPG', 'PNG', 'HEIF', 'HEIC', 'MPO']
+            
             if image.image.format not in allowed_types:
-                raise forms.ValidationError("Unsupported image type. Allowed types are: JPEG, JPG, PNG, HEIF, HEIC.")
+                raise forms.ValidationError("Unsupported image type. Allowed types are: JPEG, JPG, PNG, HEIF, HEIC, MPO.")
         return image
 
 class CommentForm(forms.ModelForm):

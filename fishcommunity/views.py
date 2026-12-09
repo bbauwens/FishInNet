@@ -91,7 +91,7 @@ def get_weather_data(lake_name):
   geo_response = requests.get(geo_url, params={"name": lake_name, "count": 1, "language": "en", "format": "json"})
   if geo_response.status_code == 200:
       geo_data = geo_response.json()
-      if geo_data['results']:
+      if geo_data.get('results'):
           lat = geo_data['results'][0]['latitude']
           lon = geo_data['results'][0]['longitude']
           # Now use lat and lon to fetch weather data
