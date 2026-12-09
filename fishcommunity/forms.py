@@ -3,6 +3,7 @@ from django.contrib.auth.models import User
 from .models import AnglerPost, Comment, Likes, AnglerProfile, ConservationInfo
 from pillow_heif import register_heif_opener
 register_heif_opener()
+from django.core.files.uploadedfile import UploadedFile
 
 
 
@@ -46,7 +47,7 @@ class AnglerPostForm(forms.ModelForm):
 
     def clean_image(self):
         image = self.cleaned_data.get('image')
-        if image:
+        if isinstance:
             if image.size >= 8 * 1024 * 1024:  # 8MB limit
                 raise forms.ValidationError("Image file size must be under 8MB.")
 
