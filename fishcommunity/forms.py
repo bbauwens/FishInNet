@@ -38,7 +38,7 @@ class SignUpForm(forms.ModelForm):
 class AnglerPostForm(forms.ModelForm):
     class Meta:
         model = AnglerPost
-        fields = ['title', 'fish_species', 'lake_name', 'baits_used', 'weather_conditions', 'location', 'description','image']
+        fields = ['title', 'fish_species', 'lake_name', 'baits_used', 'weather_conditions', 'location', 'location_privacy', 'description','image']
     def __init__(self, *args, **kwargs):
             super().__init__(*args, **kwargs)
             self.fields['weather_conditions'].required = False  # Make weather_conditions optional

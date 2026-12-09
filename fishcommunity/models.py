@@ -10,11 +10,21 @@ class AnglerPost(models.Model):
     lake_name = models.CharField(max_length=100)
     baits_used = models.CharField(max_length=100)  
     weather_conditions = models.CharField(max_length=50)
-    location = models.CharField(max_length=50)
     created_at = models.DateTimeField(auto_now_add=True)
     description = models.TextField()
     image = models.ImageField(upload_to='angler_posts/', blank=True, null=True)
     update_at = models.DateTimeField(auto_now=True)
+    location = models.CharField(max_length=50)
+
+    LOCATION_CHOICES = [
+        ('specific', 'Specific Location'),
+        ('general', 'General Location'),
+        ('private', 'Private Location')
+    ]
+
+    location_privacy = models.CharField(max_length=10, choices=LOCATION_CHOICES, default='private')
+    
+
 
     def __str__(self):
         return self.title
