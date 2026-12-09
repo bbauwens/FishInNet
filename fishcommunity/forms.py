@@ -52,7 +52,7 @@ class AnglerPostForm(forms.ModelForm):
 
             allowed_types = ['JPEG', 'JPG', 'PNG', 'HEIF', 'HEIC']
             if image.image.format not in allowed_types:
-            raise forms.ValidationError("Unsupported image type. Allowed types are: JPEG, JPG, PNG, HEIF, HEIC.")
+                raise forms.ValidationError("Unsupported image type. Allowed types are: JPEG, JPG, PNG, HEIF, HEIC.")
         return image
 
 class CommentForm(forms.ModelForm):
