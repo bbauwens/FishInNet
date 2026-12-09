@@ -222,7 +222,7 @@ Mitigation Criteria:
 
 Mitigation Criteria:
 
--File format restrictions to JPEG/JPG, PNG, HEIC/HEIF.
+-File format restrictions to JPEG/JPG, MPO, PNG, HEIC/HEIF.
 
 -File size restrictions to less than 8 Megabyte.
 
