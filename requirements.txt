@@ -3,5 +3,6 @@ djangorestframework==3.15.2
 psycopg==3.3.6
 psycopg-binary==3.3.6
 Pillow==13.0.0
+pillow-heif
 requests
 django-storages[s3]

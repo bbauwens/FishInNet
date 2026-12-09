@@ -1,6 +1,8 @@
 from django import forms
 from django.contrib.auth.models import User
 from .models import AnglerPost, Comment, Likes, AnglerProfile, ConservationInfo
+from pillow_heif import register_heif_opener
+register_heif_opener()
 
 
 
