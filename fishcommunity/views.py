@@ -11,6 +11,7 @@ from .serializers import AnglerPostSerializer, ConservationInfoSerializer
 from rest_framework.permissions import AllowAny
 import requests, boto3
 from django.conf import settings
+from django.core.cache import cache
 
 # Create your views here.
 def home(request):
