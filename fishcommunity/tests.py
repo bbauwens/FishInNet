@@ -25,5 +25,5 @@ class signupPageTestCase(TestCase):
             'password1': 'Fishing123!',
             'password2': 'Fishing456!'
         })
-        self.assertContains(response, "Passwords do not match")
+        self.assertContains(response, "The Passwords in the two fields don't match")
         self.assertFalse(User.objects.filter(username='testuser').exists())
