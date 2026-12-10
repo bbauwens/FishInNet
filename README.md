@@ -3,13 +3,21 @@ Fish In Net or (FIN) for short, is a web app where anglers can log their catch s
 
 
 ## Installation:
-Software Needed/Used for install
+-To get started simply for to fishinnet.duckdns.org and Sign Up with an account or if you'd like you can use the Master Angler (admin) account. (credentials provided on post for app)
+
+OR for Local access:
+
+Software Needed/Used for local install
 
 -Git: Installed on your local machine.
 
 -Docker Desktop: Installed and running on your local machine.
 
 -Docker Compose: Installed on your machine
+
+-AWS credentials for S3 and SES services are necessary.
+
+-creation of .env configuration file
 
 
 STARTING LINE BELOW:
