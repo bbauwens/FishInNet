@@ -12,6 +12,8 @@ from rest_framework.permissions import AllowAny
 import requests, boto3
 from django.conf import settings
 from django.core.cache import cache
+import logging  
+logger = logging.getLogger('MasterAnglerConservationInfoAudit')
 
 # Create your views here.
 def home(request):
