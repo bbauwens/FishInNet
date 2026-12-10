@@ -271,3 +271,22 @@ class ConservationInfoListView(generics.ListAPIView):
     queryset = ConservationInfo.objects.all().order_by('-created_at')
     serializer_class = ConservationInfoSerializer
     permission_classes = [AllowAny]  # Allow any user (authenticated or not) to access this view
+
+@login_required
+def report_post(request, post_id):
+    post = get_object_or_404(AnglerPost, id=post_id)
+
+    if request.method == 'POST':
+       master_anglers = User.objects.filter(groups__name='Master Angler', is_active=True).exclude(email='')
+
+       for master_angler in master_anglers:
+           ses_client = boto3.client('ses', region_name=settings.AWS_SES_REGION_NAME)
+           ses_client.send_email(
+               Source=settings.DEFAULT_FROM_EMAIL,
+               Destination={'ToAddresses': [master_angler.email]},
+               Message={
+                   'Subject': {'Data': 'Reported Post'},
+                   'Body': {'Text': {'Data': f'The post titled "{post.title}" (Post ID: {post.id}) has been reported.'}}
+               }
+           )
+    return redirect('angler_posts')
