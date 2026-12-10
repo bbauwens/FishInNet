@@ -163,7 +163,6 @@ LOGGING = {
     'formatters': {
         'audit': {
             'format': '%(asctime)s | %(message)s',
-            'style': '{',
         },
     },
     'handlers': {
