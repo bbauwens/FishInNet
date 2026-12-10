@@ -6,7 +6,7 @@ from django.contrib.auth import logout as auth_logout
 from django.contrib.auth.decorators import login_required, user_passes_test
 from .models import AnglerPost, Comment, Likes, ConservationInfo, FailedLoginAttempt,AnglerProfile
 from django.contrib.auth.models import User
-from rest_framework import generics
+from rest_framework import generics, request
 from .serializers import AnglerPostSerializer, ConservationInfoSerializer
 from rest_framework.permissions import AllowAny
 import requests, boto3
@@ -225,6 +225,8 @@ def conservation_post(request):
             conservation_info = form.save(commit=False)
             conservation_info.created_by = request.user
             conservation_info.save()
+            conservation_info.save()
+            logger.info(f'{request.user.username} | CREATE | {conservation_info.title} | ID: {conservation_info.id}')
             return redirect('conservation_info')
     else:
         form = ConservationInfoForm()
@@ -238,6 +240,7 @@ def edit_conservation_post(request, event_id):
         form = ConservationInfoForm(request.POST, instance=conservation_info)
         if form.is_valid():
             form.save()
+            logger.info(f'{request.user.username} | EDIT | {conservation_info.title} | ID: {conservation_info.id}')
             return redirect('conservation_info')
     else:
         form = ConservationInfoForm(instance=conservation_info)
@@ -248,7 +251,10 @@ def edit_conservation_post(request, event_id):
 def delete_conservation_post(request, event_id):
     conservation_info = get_object_or_404(ConservationInfo, id=event_id)
     if request.method == 'POST':
+        event_title = conservation_info.title
+        event_id = conservation_info.id
         conservation_info.delete()
+        logger.info(f'{request.user.username} | DELETE | {event_title} | ID: {event_id}')
         return redirect('conservation_info')
     return render(request, 'fishcommunity/delete_conservation_post.html', {'event': conservation_info})
 
@@ -304,3 +310,4 @@ def report_post(request, post_id):
                }
            )
     return redirect('angler_posts')
+
