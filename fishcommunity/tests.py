@@ -22,8 +22,8 @@ class signupPageTestCase(TestCase):
         response = self.client.post('/signup/', {
             'username': 'testuser',
             'email': 'testuser@example.com',
-            'password1': 'Fishing123!',
-            'password2': 'Fishing456!'
+            'password': 'Fishing123!',
+            'confirm password': 'Fishing456!'
         })
         self.assertContains(response, "Please correct the errors below")
         self.assertFalse(User.objects.filter(username='testuser').exists())
