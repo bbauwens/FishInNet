@@ -41,15 +41,25 @@ def signup(request):
 
 def login_view(request):
     if request.method == 'POST':
+        ip_address = request.META.get('REMOTE_ADDR')
+        cache_key = f'failed_login_attempts_{ip_address}'
+
+        if cache.get(cache_key, 0) >= 5:
+            return render(request, 'fishcommunity/login.html', {'form': AuthenticationForm(), 'error': 'Too many failed login attempts. Please try again later.'})
+        
         form = AuthenticationForm(request, data=request.POST)
         if form.is_valid():
             user = form.get_user()
+            cache.delete(cache_key)
 
             FailedLoginAttempt.objects.filter(user=user).delete()
 
             auth_login(request, user)
             return redirect('home')  # Redirect to home page after successful login
         else:
+            attempts = cache.get(cache_key, 0) + 1
+            cache.set(cache_key, attempts, timeout=300)  # Lockout for 5 minutes after 5 failed attempts
+            
             username = request.POST.get('username')
 
             try:
