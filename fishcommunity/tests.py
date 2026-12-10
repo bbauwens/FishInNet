@@ -23,7 +23,27 @@ class signupPageTestCase(TestCase):
             'username': 'testuser',
             'email': 'testuser@example.com',
             'password': 'Fishing123!',
-            'confirm password': 'Fishing456!'
+            'confirm_password': 'Fishing456!'
         })
         self.assertContains(response, "Please correct the errors below")
         self.assertFalse(User.objects.filter(username='testuser').exists())
+
+class AuthenticationTestCase(TestCase):
+    def setUp(self):
+        self.user = User.objects.create_user(username='testuser', password='Fishing123!')
+
+    def test_login_with_correct_credentials(self):
+        response = self.client.post('/login/', {
+            'username': 'testuser',
+            'password': 'Fishing123!'
+        })
+        self.assertEqual(response.status_code, 302)
+        self.assertIn('_auth_user_id', self.client.session)
+
+    def test_login_with_incorrect_credentials(self):
+        response = self.client.post('/login/', {
+            'username': 'testuser',
+            'password': 'WrongPassword!'
+        })
+        self.assertEqual(response.status_code, 200)
+        self.assertNotIn('_auth_user_id', self.client.session)
