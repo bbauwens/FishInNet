@@ -25,5 +25,6 @@ urlpatterns = [
     path('delete_account/<int:user_id>/', views.delete_account, name='delete_account'),
     path('api/angler_posts/', views.AnglerPostListView.as_view(), name='api_angler_posts'),
     path('api/conservation_info/', views.ConservationInfoListView.as_view(), name='api_conservation_info'),
+    path('report_post/<int:post_id>/', views.report_post, name='report_post'),
 
 ]
