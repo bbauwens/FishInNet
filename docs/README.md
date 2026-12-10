@@ -179,7 +179,6 @@ Mitigation Criteria:
 
 -Login messages will not say if it was a username issue or password issue.
 
--No identifying information from a registered email will display if user forgets username, they will need to enter their email and if it matches one in the records it will send to that email but not give a confirmation if it sent successfully.
 
 
 

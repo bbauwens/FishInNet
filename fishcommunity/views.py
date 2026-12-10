@@ -59,7 +59,7 @@ def login_view(request):
         else:
             attempts = cache.get(cache_key, 0) + 1
             cache.set(cache_key, attempts, timeout=300)  # Lockout for 5 minutes after 5 failed attempts
-            
+
             username = request.POST.get('username')
 
             try:
@@ -80,7 +80,7 @@ def login_view(request):
                         Destination={'ToAddresses': [user.email]},
                         Message={
                             'Subject': {'Data': 'FishInNet - Multiple Failed Login Attempts'},
-                            'Body': {'Text': {'Data': f'There have been 3 or more failed login attempts for your account. If this was not you, please consider resetting your password.'}}
+                            'Body': {'Text': {'Data': f'There have been 3 or more failed login attempts for your account. If this was not you, please contact a Master Angler for support.'}}
                         }
                     )
                     attempt.notification_sent = True
@@ -92,6 +92,7 @@ def login_view(request):
         form = AuthenticationForm()
     
     return render(request, 'fishcommunity/login.html', {'form': form})
+
 
 def logout_view(request):
     auth_logout(request)
