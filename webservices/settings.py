@@ -156,3 +156,29 @@ STORAGES = {
         "BACKEND": "django.contrib.staticfiles.storage.StaticFilesStorage",
     },
 }
+
+LOGGING = {
+    'version': 1,
+    'disable_existing_loggers': False,
+    'formatters': {
+        'audit': {
+            'format': '%(asctime)s | %(message)s',
+            'style': '{',
+        },
+    },
+    'handlers': {
+        'MasterAnglerConservationInfoAudit': {
+            'level': 'INFO',
+            'class': 'logging.FileHandler',
+            'filename': BASE_DIR / 'master_angler_conservation_info_audit.log',
+            'formatter': 'audit',
+        },
+    },
+    'loggers': {
+        'MasterAnglerConservationInfoAudit': {
+            'handlers': ['MasterAnglerConservationInfoAudit'],
+            'level': 'INFO',
+            'propagate': False,
+        },
+    },
+}
