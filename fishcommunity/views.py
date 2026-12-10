@@ -282,7 +282,7 @@ def report_post(request, post_id):
        for master_angler in master_anglers:
            ses_client = boto3.client('ses', region_name=settings.AWS_SES_REGION_NAME)
            ses_client.send_email(
-               Source=settings.DEFAULT_FROM_EMAIL,
+               Source=settings.AWS_SES_FROM_EMAIL,
                Destination={'ToAddresses': [master_angler.email]},
                Message={
                    'Subject': {'Data': 'Reported Post'},
