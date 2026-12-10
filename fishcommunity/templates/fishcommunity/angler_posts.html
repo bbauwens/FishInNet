@@ -57,6 +57,12 @@
                         Like
                     {% endif %}
                 </a>
+
+                <form method="post" action="{% url 'report_post' post.id %}" style="display:inline;">
+                    {% csrf_token %}
+                    <button type="submit">Report post</button>
+                </form>
+
             {% else %}  
                 <p><a href="{% url 'login' %}">Log in</a> to comment or like this post.</p>
             {% endif %}
