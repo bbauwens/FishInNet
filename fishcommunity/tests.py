@@ -1,4 +1,5 @@
 from django.test import TestCase
+from django.contrib.auth.models import User
 
 # Create your tests here.
 class HomePageTestCase(TestCase):
@@ -21,7 +22,8 @@ class signupPageTestCase(TestCase):
         response = self.client.post('/signup/', {
             'username': 'testuser',
             'email': 'testuser@example.com',
-            'password1': 'testpassword',
-            'password2': 'differentpassword'
+            'password1': 'Fishing123!',
+            'password2': 'Fishing456!'
         })
-        self.assertContains(response, "Please correct the errors below")
+        self.assertContains(response, "Passwords do not match")
+        self.assertFalse(User.objects.filter(username='testuser').exists())
